@@ -28,3 +28,18 @@ Most options should be self explanatory.
 - Interval: number of seconds between fetching & submitting stats
 - Default Loglevel: may be set to `Debug` to enable raw message logging for OMM and graphite
 - DisableColors: helpful when redirecting the output to a file.
+
+#### metrics
+All metrics are sent every `Interval` seconds. Changes of the RFP state are subscribed and sent immediately. The OMM user needs the permissions `AllCnfRead` and `Monitoring`.
+
+| Prefix | Content |
+|---|---|
+| `omm.rfp`, `omm.pp`, `omm.user` | number of RFPs, phones and users |
+| `omm.rfpstate.<RFP>` | status, sync relations, active calls and round trip time of each RFP |
+| `omm.rfpevents.<RFP>` | transactions of the phones per RFP, e.g. handovers and rejected calls |
+| `omm.rfpstats.<RFP>` | statistic counters of each RFP |
+| `omm.health` | health state of the OMM |
+| `omm.sysstats` | statistic counters of the whole system |
+| `omm.mgr` | connection between ommstats and the OMM |
+
+See [doc/metrics.md](doc/metrics.md) for a description of all metrics.
